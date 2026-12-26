@@ -327,12 +327,22 @@ function isOutside(dir: string, path: string): boolean {
   return isAbsolute(inside) || inside.split(sep)[0] === "..";
 }
 
+function isFile(path: string): boolean {
+  try {
+    return statSync(path, { throwIfNoEntry: false })?.isFile() ?? false;
+  } catch (error) {
+    // macOS と Linux では、長すぎる名前は throwIfNoEntry を指定しても例外になる。
+    if (errorCode(error) === "ENAMETOOLONG") return false;
+    throw error;
+  }
+}
+
 function openPage(file: string, options: Options): Page & { name: string; url: string } {
   const dir = docsDir(options);
   const path = resolve(dir, file);
   const reject = () => fail(`保存先の外にあるファイルは読めません: ${clip(file, 200)}`);
   if (isOutside(dir, path)) reject();
-  if (!statSync(path, { throwIfNoEntry: false })?.isFile()) {
+  if (!isFile(path)) {
     const similar = similarFiles(listFiles(dir), file);
     fail(`ファイルがありません: ${clip(file, 100)}${similar.length ? `\n名前の近いファイル:\n${similar.join("\n")}` : ""}`);
   }
