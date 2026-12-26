@@ -1,6 +1,6 @@
 {
   "name": "line-developers-docs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LINE Developers の公式ドキュメントを手元に置き、必要な節だけを検索して読む非公式プラグイン",
   "author": {
     "name": "KUSATAKE Daisuke",
