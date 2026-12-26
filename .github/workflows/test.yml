@@ -1,4 +1,5 @@
 # プラグインのテストを、対応する OS と Node.js で実行する。
+# main ではテストが通った後に、新しい version のプラグインへリリースのタグを付ける。
 # テストは Node.js の標準機能と git だけで動くので、pnpm install はしない。
 # pnpm test を使わないのは、package.json の devEngines が最低対応版の Node.js を拒否するため。
 
@@ -34,3 +35,41 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --test
+
+  # version を上げ忘れると、利用者に更新が届かない。
+  versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          # リリース済みのタグと比べるため、全履歴とタグを取る。
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26"
+      - run: node scripts/versions.mts check
+
+  # plugin.json の version にまだタグがなければ、<プラグイン名>--v<version> のタグを付ける。
+  tag:
+    needs: [test, versions]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # タグを push するため、認証情報を残す。
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26"
+      # claude plugin tag を使う。ログインは要らない。
+      - run: npm install --global --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code@stable
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/versions.mts tag
