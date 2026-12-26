@@ -3,8 +3,9 @@
   "name": "liff-agent-plugins",
   "description": "LIFF などの LINE Platform 開発を支援するプラグイン集（非公式）",
   "owner": {
-    "name": "KusatakeDotDev",
-    "url": "https://github.com/KusatakeDotDev"
+    "name": "KUSATAKE Daisuke",
+    "email": "me@kusatake.dev",
+    "url": "https://github.com/D-ske104"
   },
   "plugins": [
     {
