@@ -1,0 +1,17 @@
+{
+  "name": "line-developers-docs",
+  "version": "0.1.0",
+  "description": "LINE Developers の公式ドキュメントを手元に置き、必要な節だけを検索して読む非公式プラグイン",
+  "author": {
+    "name": "KUSATAKE Daisuke",
+    "email": "me@kusatake.dev",
+    "url": "https://github.com/D-ske104"
+  },
+  "homepage": "https://github.com/KusatakeDotDev/liff-agent-plugins/tree/main/plugins/line-developers-docs",
+  "repository": "https://github.com/KusatakeDotDev/liff-agent-plugins",
+  "license": "MIT",
+  "keywords": ["line", "messaging-api", "line-login", "liff", "line-mini-app", "docs"],
+  "network": {
+    "hosts": ["github.com"]
+  }
+}
