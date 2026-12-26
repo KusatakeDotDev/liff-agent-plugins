@@ -1,0 +1,16 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "liff-agent-plugins",
+  "description": "LIFF などの LINE Platform 開発を支援するプラグイン集（非公式）",
+  "owner": {
+    "name": "KusatakeDotDev",
+    "url": "https://github.com/KusatakeDotDev"
+  },
+  "plugins": [
+    {
+      "name": "line-developers-docs",
+      "source": "./plugins/line-developers-docs",
+      "description": "LINE Developers の公式ドキュメント（LIFF・LINEミニアプリ・LINEログイン・Messaging API）を探して読む"
+    }
+  ]
+}

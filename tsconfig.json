@@ -1,0 +1,16 @@
+{
+  // 型検査だけに使う。実行時は Node.js が型を取り除くので、ビルドはしない。
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "lib": ["esnext"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    // Node.js が取り除けない構文（enum など）と、type の付け忘れをエラーにする。
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["plugins/**/*.mts", "tests/**/*.mts"]
+}

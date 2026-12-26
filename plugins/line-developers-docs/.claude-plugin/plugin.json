@@ -1,0 +1,16 @@
+{
+  "name": "line-developers-docs",
+  "displayName": "LINE Developers Docs",
+  "description": "LINE Developers の公式ドキュメント（LIFF・LINEミニアプリ・LINEログイン・Messaging API）を探して読む",
+  "author": {
+    "name": "KusatakeDotDev",
+    "url": "https://github.com/KusatakeDotDev"
+  },
+  "homepage": "https://github.com/KusatakeDotDev/liff-agent-plugins",
+  "repository": "https://github.com/KusatakeDotDev/liff-agent-plugins",
+  "license": "MIT",
+  "keywords": ["line", "liff", "line-mini-app", "line-login", "messaging-api", "docs"],
+  "network": {
+    "hosts": ["developers.line.biz"]
+  }
+}
